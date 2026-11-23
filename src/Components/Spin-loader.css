@@ -1,0 +1,111 @@
+.sp-loader {
+  z-index: 9999;
+  place-items: center;
+  padding: 24px;
+  color: #f8fafc;
+  font-family: "DM Sans", sans-serif;
+}
+
+.sp-loader--fullscreen {
+  position: fixed;
+  inset: 0;
+  min-height: 100vh;
+  background: rgba(3, 7, 18, 0.88);
+  backdrop-filter: blur(12px);
+}
+
+.sp-loader--inline {
+  position: relative;
+  min-height: 220px;
+  background: transparent;
+}
+
+.sp-loader__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.sp-loader__mark {
+  position: relative;
+  display: grid;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 20px;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.16), transparent 70%);
+}
+
+.sp-loader__orbit {
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgba(99, 102, 241, 0.22);
+  border-top-color: #22d3ee;
+  border-right-color: #a78bfa;
+  border-radius: 50%;
+  animation: sp-loader-spin 1.4s linear infinite;
+}
+
+.sp-loader__logo {
+  width: 68px;
+  height: 68px;
+  border: 1px solid rgba(103, 232, 249, 0.48);
+  border-radius: 50%;
+  /* object-fit: cover; */
+  box-shadow: 0 0 28px rgba(34, 211, 238, 0.22);
+}
+
+.sp-loader__brand {
+  color: #f8fafc;
+  font-family: "Exo 2", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+
+.sp-loader__caption {
+  margin-top: 4px;
+  color: #94a3b8;
+  font-family: "Fira Code", monospace;
+  font-size: 9px;
+  letter-spacing: 0.24em;
+}
+
+.sp-loader__message {
+  margin-top: 18px;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.sp-loader__dots {
+  display: inline-block;
+  width: 18px;
+  overflow: hidden;
+  color: #67e8f9;
+  vertical-align: bottom;
+  animation: sp-loader-dots 1.2s steps(4, end) infinite;
+}
+
+@keyframes sp-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sp-loader-dots {
+  from {
+    width: 0;
+  }
+  to {
+    width: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-loader__orbit,
+  .sp-loader__dots {
+    animation-duration: 4s;
+  }
+}

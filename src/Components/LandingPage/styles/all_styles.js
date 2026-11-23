@@ -121,90 +121,118 @@ export const Bar = styled.div`
 
 export const Nav = styled.nav`
   position:fixed; top:0; left:0; right:0; z-index:1000;
-  height:70px;
+  height:76px;
   display:flex; align-items:center; justify-content:space-between;
-  padding:0 5%;
-  background:${p => p.$s ? "rgba(6,8,15,.92)" : "transparent"};
-  backdrop-filter:${p => p.$s ? "blur(24px)" : ""};
-  border-bottom:${p => p.$s ? "1px solid rgba(99,102,241,.12)" : ""};
-  transition:all .45s ease;
+  padding:0 clamp(20px,5vw,72px);
+  background:${p => p.$s ? "rgba(6,8,15,.94)" : "rgba(6,8,15,.55)"};
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid ${p => p.$s ? "rgba(99,102,241,.2)" : "rgba(255,255,255,.07)"};
+  box-shadow:${p => p.$s ? "0 10px 32px rgba(0,0,0,.2)" : "none"};
+  transition:background .3s ease,border-color .3s ease,box-shadow .3s ease;
 `;
 
-export const NavLogo = styled.div`
+export const NavLogo = styled.button`
   display:flex; align-items:center; gap:11px; cursor:pointer;
+  flex:0 0 auto;
+  background:none; border:0; padding:0; text-align:left;
+  &:focus-visible { outline:2px solid ${p => p.theme.cyan}; outline-offset:4px; border-radius:4px; }
 `;
 
-export const LogoMark = styled.div`
-  width:42px; height:42px; border-radius:10px;
-  background:${p => p.theme.grad1};
-  display:flex; align-items:center; justify-content:center;
-  font-family:'Exo 2',sans-serif; font-weight:900; font-size:14px; color:#fff;
-  letter-spacing:.5px;
-  animation:${glowPulse} 3s ease infinite;
+export const LogoMark = styled.img`
+  display:block;
+  width:85px;
+  border-radius:15px;
+  object-fit:cover;
+  padding:3px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(103,232,249,.35);
+  box-shadow:0 0 18px rgba(99,102,241,.18);
 `;
 
 export const LogoInfo = styled.div`
   line-height:1.15;
   strong {
+    display:block;
     font-family:'Exo 2',sans-serif; font-weight:800; font-size:15px;
+    letter-spacing:1.2px;
     background:${p => p.theme.grad1};
     -webkit-background-clip:text; -webkit-text-fill-color:transparent;
   }
   small {
-    display:block; font-family:'Fira Code',monospace; font-size:9px;
-    color:${p => p.theme.muted}; letter-spacing:2px; text-transform:uppercase;
+    display:block; margin-top:4px;
+    font-family:'Fira Code',monospace; font-size:9px;
+    color:${p => p.theme.muted}; letter-spacing:1.8px; text-transform:uppercase;
   }
 `;
 
 export const NavMenu = styled.div`
-  display:flex; gap:32px; align-items:center;
+  display:flex; gap:clamp(8px,1.35vw,20px); align-items:center;
   @media(max-width:900px){ display:none }
 `;
 
-export const NLink = styled.a`
-  font-family:'Fira Code',monospace; font-size:12px; letter-spacing:1px;
-  color:${p => p.theme.muted}; position:relative; padding-bottom:3px;
-  transition:color .3s; cursor:pointer;
+export const NLink = styled.button`
+  display:inline-flex; align-items:center; gap:7px;
+  position:relative; padding:10px 2px;
+  background:none; border:0;
+  color:${p => p.theme.muted};
+  font-family:'DM Sans',sans-serif; font-size:13px; font-weight:600;
+  white-space:nowrap; cursor:pointer;
+  transition:color .25s ease;
+  svg { width:15px; height:15px; color:${p => p.theme.cyan}; opacity:.82; }
   &::after {
-    content:''; position:absolute; bottom:0; left:0;
-    width:0; height:1.5px;
-    background:${p => p.theme.grad1}; transition:width .3s;
+    content:''; position:absolute; bottom:3px; left:0;
+    width:0; height:2px; border-radius:2px;
+    background:${p => p.theme.grad1}; transition:width .25s ease;
   }
-  &:hover { color:${p => p.theme.white}; &::after { width:100% } }
+  &:hover, &:focus-visible { color:${p => p.theme.white}; }
+  &:hover::after, &:focus-visible::after { width:100%; }
+  &:focus-visible { outline:2px solid ${p => p.theme.cyan}; outline-offset:4px; border-radius:3px; }
 `;
 
-export const HireBtn = styled.a`
-  padding:9px 22px; border-radius:8px; cursor:pointer;
+export const HireBtn = styled.button`
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:11px 18px; border-radius:9px; cursor:pointer;
   background:${p => p.theme.grad1};
   color:#fff; font-family:'Exo 2',sans-serif; font-weight:700; font-size:12px;
-  letter-spacing:1.5px; text-transform:uppercase; border:none;
-  transition:all .3s;
-  &:hover { transform:translateY(-2px); filter:brightness(1.12) }
+  letter-spacing:1px; text-transform:uppercase; white-space:nowrap; border:none;
+  box-shadow:0 8px 22px rgba(99,102,241,.22);
+  transition:transform .25s ease,filter .25s ease,box-shadow .25s ease;
+  svg { width:16px; height:16px; }
+  &:hover { transform:translateY(-2px); filter:brightness(1.1); box-shadow:0 11px 26px rgba(99,102,241,.32); }
+  &:focus-visible { outline:2px solid ${p => p.theme.cyan}; outline-offset:3px; }
 `;
 
-export const Burger = styled.div`
-  display:none; flex-direction:column; gap:5px; cursor:pointer;
+export const Burger = styled.button`
+  display:none; align-items:center; justify-content:center;
+  width:44px; height:44px; padding:0;
+  color:${p => p.theme.white}; background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12); border-radius:12px; cursor:pointer;
+  transition:background .2s ease,border-color .2s ease;
+  svg { width:21px; height:21px; }
+  &:hover { background:rgba(99,102,241,.18); border-color:rgba(103,232,249,.35); }
+  &:focus-visible { outline:2px solid ${p => p.theme.cyan}; outline-offset:3px; }
   @media(max-width:900px){ display:flex }
-  span {
-    display:block; width:24px; height:2px;
-    background:${p => p.theme.indigo}; border-radius:2px; transition:all .3s;
-  }
 `;
 
-export const Drawer = styled.div`
+export const Drawer = styled.nav`
   display:${p => p.$o ? "flex" : "none"}; flex-direction:column; gap:4px;
-  position:fixed; top:70px; left:0; right:0; z-index:999;
+  position:fixed; top:76px; left:0; right:0; z-index:999;
   background:rgba(6,8,15,.97); backdrop-filter:blur(24px);
-  padding:20px 5% 28px;
-  border-bottom:1px solid rgba(99,102,241,.12);
+  padding:14px clamp(20px,5vw,72px) 24px;
+  border-bottom:1px solid rgba(99,102,241,.2);
+  box-shadow:0 18px 34px rgba(0,0,0,.3);
 `;
 
-export const DLink = styled.a`
-  padding:11px 0;
-  border-bottom:1px solid rgba(255,255,255,.05);
-  font-family:'Fira Code',monospace; font-size:13px; color:${p => p.theme.muted};
+export const DLink = styled.button`
+  display:flex; align-items:center; gap:12px;
+  width:100%; padding:13px 4px;
+  background:none; border:0; border-bottom:1px solid rgba(255,255,255,.07);
+  font-family:'DM Sans',sans-serif; font-size:14px; font-weight:600; color:${p => p.theme.muted};
   cursor:pointer; transition:color .2s;
-  &:hover { color:${p => p.theme.cyan} }
+  svg { width:17px; height:17px; color:${p => p.theme.cyan}; }
+  svg:last-child { width:15px; height:15px; margin-left:auto; opacity:.55; }
+  &:hover, &:focus-visible { color:${p => p.theme.white}; }
+  &:focus-visible { outline:2px solid ${p => p.theme.cyan}; outline-offset:2px; }
 `;
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -366,7 +394,7 @@ export const TickerTrack = styled.div`
 export const TickerItem = styled.span`
   padding:0 24px;
   font-family:'Fira Code',monospace; font-size:.78rem;
-  color:${p => p.theme.muted}; letter-spacing:2px; text-transform:uppercase; white-space:nowrap;
+  color:${p => p.theme.white}; letter-spacing:2px; text-transform:uppercase; white-space:nowrap;
   display:flex; align-items:center; gap:10px;
   &::after { content:'◆'; color:${p => p.theme.indigo}; opacity:.5; font-size:.55rem }
 `;
@@ -394,16 +422,12 @@ export const AvatarRing = styled.div`
   @media(max-width:500px){ width:200px; height:200px }
 `;
 
-export const AvatarCore = styled.div`
+export const AvatarCore = styled.img`
+  display:block;
   width:100%; height:100%; border-radius:50%;
-  background:
-    radial-gradient(circle at 35% 28%,rgba(34,211,238,.22),transparent 28%),
-    linear-gradient(145deg,#10182a,#090d18);
-  display:flex; align-items:center; justify-content:center;
-  font-family:'Exo 2',sans-serif; font-weight:900;
-  font-size:clamp(2.5rem,5vw,3.8rem);
-  color:#67e8f9;
-  text-shadow:0 0 24px rgba(34,211,238,.28);
+  object-position:center 42%;
+  transition:transform .5s ease,filter .5s ease;
+  &:hover { transform:scale(1.04); filter:saturate(1.12) }
 `;
 
 export const InfoGrid = styled.div`

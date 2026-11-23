@@ -25,7 +25,19 @@ import {
 } from "./styles/all_styles";
 import { whatsappMsgFreeLance } from "../../services/master.service";
 import WhatsAppWidget from "../WhatsAppWidget";
+import logoImage from "../../assests/images/logo.jpeg";
+import aboutImage from "../../assests/images/sp (1).jpeg";
+import { ArrowUpRight,BriefcaseBusiness,Code2,Layers3,  Mail,Menu,PanelsTopLeft,UserRound,X} from "lucide-react";
 // ──────────────────────────────────────────────────────────────────────────
+
+const navIcons = {
+  about: UserRound,
+  tech: Code2,
+  services: BriefcaseBusiness,
+  portfolio: PanelsTopLeft,
+  platforms: Layers3,
+  contact: Mail,
+};
 
 /* ── Custom hook: typewriter ── */
 function useTypewriter(items, speed = 80, pause = 1800) {
@@ -91,30 +103,56 @@ export default function App() {
   return (
     <ThemeProvider theme={theme}>
       <GlobalStyle />
-      <WhatsAppWidget />
       {/* ── NAV ── */}
       <Nav $s={scrolled}>
-        <NavLogo onClick={() => go("hero")}>
-          <LogoMark>SP</LogoMark>
+        <NavLogo type="button" onClick={() => go("hero")} aria-label="Go to home">
+          <LogoMark src={logoImage} alt="Tech Pvt Ltd logo" />
           <LogoInfo>
-            <strong>Santosh Pal</strong>
-            <small>Freelance Developer</small>
+            <strong>SP TECH</strong>
+            <small style={{ color: "#f1f5f9" }}>Freelance Developer</small>
           </LogoInfo>
         </NavLogo>
         <NavMenu>
-          {navItems.map(s => <NLink key={s} onClick={() => go(s)}>{s.toUpperCase()}</NLink>)}
-          <HireBtn onClick={() => go("contact")}>💼 Hire Me</HireBtn>
+          {navItems.map(s => {
+            const Icon = navIcons[s];
+            return (
+              <NLink key={s} type="button" onClick={() => go(s)}>
+                <Icon aria-hidden="true" />
+                <span>{s.charAt(0).toUpperCase() + s.slice(1)}</span>
+              </NLink>
+            );
+          })}
+          <HireBtn type="button" onClick={() => go("contact")}>
+            Hire Me <ArrowUpRight aria-hidden="true" />
+          </HireBtn>
         </NavMenu>
-        <Burger onClick={() => setMenuOpen(p => !p)}>
-          <span /><span /><span />
+        <Burger
+          type="button"
+          onClick={() => setMenuOpen(p => !p)}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+        >
+          {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </Burger>
       </Nav>
 
-      <Drawer $o={menuOpen}>
-        {navItems.map(s => (
-          <DLink key={s} onClick={() => go(s)}>{s.charAt(0).toUpperCase() + s.slice(1)}</DLink>
-        ))}
-        <HireBtn style={{ marginTop: 8 }} onClick={() => go("contact")}>💼 Hire Me Now</HireBtn>
+      <Drawer id="mobile-navigation" $o={menuOpen}>
+        {navItems.map(s => {
+          const Icon = navIcons[s];
+          return (
+            <DLink key={s} type="button" onClick={() => go(s)}>
+              <Icon aria-hidden="true" />
+              <span>{s.charAt(0).toUpperCase() + s.slice(1)}</span>
+              <ArrowUpRight aria-hidden="true" />
+            </DLink>
+          );
+        })}
+        <HireBtn type="button" onClick={() => go("contact")}>
+          <BriefcaseBusiness aria-hidden="true" />
+          Hire Me Now
+          <ArrowUpRight aria-hidden="true" />
+        </HireBtn>
       </Drawer>
 
       {/* ── HERO ── */}
@@ -170,7 +208,14 @@ export default function App() {
         <Wrap>
           <AboutGrid>
             <AvatarBox>
-              <AvatarRing><AvatarCore>SP</AvatarCore></AvatarRing>
+              <AvatarRing>
+                <AvatarCore
+                  src={aboutImage}
+                  alt="Santosh Pal, full stack developer and AI engineer"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </AvatarRing>
               <SkillBlock>
                 {[
                   { l: "React JS / Next.js", p: 95 },
@@ -201,7 +246,7 @@ export default function App() {
                 {[
                   { e: "👤", l: "Name", v: "Santosh Pal" },
                   { e: "💼", l: "Role", v: "Freelance AI Engineer" },
-                  { e: "🏢", l: "Brand", v: "Vihaan Tech" },
+                  { e: "🏢", l: "Brand", v: "SP.Tech.Pvt.Ltd" },
                   { e: "📞", l: "Phone/WhatsApp", v: "+91 8839102688" },
                   { e: "📧", l: "Email", v: "santoshpal9816@gmail.com" },
                   { e: "🌐", l: "Portfolio", v: "Santosh Pal" },
@@ -455,7 +500,7 @@ export default function App() {
 
       {/* ── FOOTER ── */}
       <Foot>
-        <FootL>© 2026 <strong>Santosh Pal</strong> — Freelance Developer · <span>Vihaan Tech</span></FootL>
+        <FootL>© 2026 <strong>Santosh Pal</strong> — Freelance Developer<span> SP.Tech.Pvt.Ltd</span></FootL>
         <FootLinks>
           {navItems.map(s => (
             <a key={s} onClick={() => go(s)}>{s.charAt(0).toUpperCase() + s.slice(1)}</a>
