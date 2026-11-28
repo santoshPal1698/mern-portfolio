@@ -6,14 +6,11 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import DataFetcher from "./services/DataFetcher";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { darkTheme, lightTheme } from "./utils/Themes";
-import { ThemeProvider } from "styled-components";
+import ProtectedRoute from "./Components/Protected/Protectedroute";
 
 const App = () => {
-    const [theme, setTheme] = useState("light");
   return (
     <>
-     <ThemeProvider theme={theme === "light" ? lightTheme : darkTheme}>
       <BrowserRouter
         future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
       >
@@ -29,16 +26,17 @@ const App = () => {
           />
           <Routes>
             {allRoutes.map((route, index) => (
-              <Route
+              <Route element={route.protected ? <ProtectedRoute/>:null}>
+               <Route
                 key={index}
                 path={route.path}
                 element={<route.element />}
               />
+            </Route>
             ))}
           </Routes>
         </Suspense>
       </BrowserRouter>
-      </ThemeProvider>
     </>
   );
 };

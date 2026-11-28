@@ -1,15 +1,15 @@
 import React from "react";
-import { Navigate, useLocation } from "react-router-dom";
+import { Navigate, useLocation,Outlet } from "react-router-dom";
 import { isLoggedIn } from "../../services/AuthService";
 
 
-const ProtectedRoute = ({ element }) => {
+const ProtectedRoute = () => {
+  
   const location = useLocation();
   if (!isLoggedIn()) {
     return <Navigate to="/login" replace state={{ from: location }} />;
   }
-
-  return element;
+  return <Outlet/>;
 };
 
 export default ProtectedRoute;

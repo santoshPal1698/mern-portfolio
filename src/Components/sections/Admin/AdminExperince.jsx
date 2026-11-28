@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Form, Input, Button } from "antd";
 import { useDispatch, useSelector } from "react-redux";
-import axios from "axios";
-import { PORTFOLIOPOINTS } from "../../../Api/Endpoints";
+import axiosClient from "../../../Api/axiosClient";
 import { hideLoading, ReloadData, showLoading } from "../../../redux/rootSlice";
 import { EditOutlined, DeleteOutlined, PlusOutlined } from "@ant-design/icons";
 import { Card, Row, Col } from "antd";
@@ -38,12 +37,9 @@ const AdminExperince = () => {
   const deleteExperice = async (id) => {
     try {
       dispatch(showLoading());
-      const response = await axios.post(
-        `${PORTFOLIOPOINTS.ApiBaseUrl}delete-experience`,
-        {
-          _id: id,
-        },
-      );
+      const response = await axiosClient.post("delete-experience", {
+        _id: id,
+      });
       dispatch(hideLoading());
       if (response.data.success) {
         dispatch(ReloadData(true));
@@ -53,7 +49,7 @@ const AdminExperince = () => {
       }
     } catch (error) {
       dispatch(hideLoading());
-      ToastService.error(error.message);
+      ToastService.error(error?.response?.data?.message || error.message);
     }
   };
 

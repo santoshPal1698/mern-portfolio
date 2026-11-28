@@ -2,8 +2,7 @@ import React, { useEffect } from "react";
 import { Form, Input, Button } from "antd";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
-import axios from "axios";
-import { PORTFOLIOPOINTS } from "../../../Api/Endpoints";
+import axiosClient from "../../../Api/axiosClient";
 import { hideLoading, ReloadData, showLoading } from "../../../redux/rootSlice";
 import TextArea from "antd/es/input/TextArea";
 import { hasSuperAdminRole } from "../../../services/AuthService";
@@ -33,18 +32,12 @@ const AdminIntro = () => {
       dispatch(showLoading());
 
       if (!isUserDashboard) {
-        response = await axios.post(
-          `${PORTFOLIOPOINTS.ApiBaseUrl}update-intro`,
-          {
-            ...values,
-            _id: portfolioData?.intro?._id,
-          },
-        );
+        response = await axiosClient.post("update-intro", {
+          ...values,
+          _id: portfolioData?.intro?._id,
+        });
       } else {
-        response = await axios.post(
-          `${PORTFOLIOPOINTS.ApiBaseUrl}add-intro`,
-          values,
-        );
+        response = await axiosClient.post("add-intro", values);
       }
 
       dispatch(hideLoading());

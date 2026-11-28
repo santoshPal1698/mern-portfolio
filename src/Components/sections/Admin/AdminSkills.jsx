@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Form, Input, Button, Typography, Image, Space } from "antd";
 import { useDispatch, useSelector } from "react-redux";
-import axios from "axios";
-import { PORTFOLIOPOINTS } from "../../../Api/Endpoints";
+import axiosClient from "../../../Api/axiosClient";
 import { hideLoading, ReloadData, showLoading } from "../../../redux/rootSlice";
 import { Modal } from "antd";
 const { confirm } = Modal;
@@ -39,12 +38,9 @@ const AdminSkills = () => {
   const deleteSkills = async (id) => {
     try {
       dispatch(showLoading());
-      const response = await axios.post(
-        `${PORTFOLIOPOINTS.ApiBaseUrl}delete-skills`,
-        {
-          _id: id,
-        }
-      );
+      const response = await axiosClient.post("delete-skills", {
+        _id: id,
+      });
       dispatch(hideLoading());
       if (response.data.success) {
         dispatch(ReloadData(true));
@@ -54,7 +50,7 @@ const AdminSkills = () => {
       }
     } catch (error) {
       dispatch(hideLoading());
-      ToastService.error(error.message);
+      ToastService.error(error?.response?.data?.message || error.message);
     }
   };
 
