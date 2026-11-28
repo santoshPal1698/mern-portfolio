@@ -10,6 +10,7 @@ const Login = lazy(() => import("../Components/sections/Admin/Login"));
 const Weather = lazy(() => import("../Components/Weather"));
 const PageNotFound = lazy(() => import("../Components/PageNotFound"));
 const travelers = lazy(() => import("../Components/Tour-Travels/Vihan"));
+const ipm = lazy(() => import("../Components/IPM/ipm"));
 const AdminProjects = lazy(() => import("../Components/sections/Admin/AdminProjects"));
 const interview = lazy(() => import("../Components/InterView-Guide/InterviewPrepLibrary"));
 
@@ -27,6 +28,7 @@ const allRoutes = [
   { path: "/weather", element: Weather },
   { path: "/crud-user", element: User },
   { path: "/dv-travels", element: travelers },
+  { path: "/ipm", element: ipm },
   { path: "/login", element: Login },
 
   { path: "/admin-dashboard", element: Admin, protected: true },
