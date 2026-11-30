@@ -16,7 +16,9 @@ export const formatDateTime = (dateValue) => {
 };
 
 
-const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+// const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+
+const ACCESS_KEY = "acd9f1b7-42ae-44f3-9236-6866f3b33549"; // Replace with your actual access key
 
 export const whatsappMsgFreeLance = (data) => {
   return `
