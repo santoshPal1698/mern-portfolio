@@ -15,6 +15,71 @@ export const formatDateTime = (dateValue) => {
   return { formattedDate, formattedTime };
 };
 
+
+const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+
+export const whatsappMsgFreeLance = (data) => {
+  return `
+NEW PROJECT ENQUIRY
+━━━━━━━━━━━━━━━━━━
+
+CLIENT DETAILS
+Name: ${data.name}
+Email: ${data.email}
+Phone: ${data.phone || "Not provided"}
+
+PROJECT DETAILS
+Service: ${data.service || "Not specified"}
+
+Requirement:
+${data.message}
+
+━━━━━━━━━━━━━━━━━━
+Please contact the client for further discussion.
+
+Thank You,
+${data.name}
+
+SP Tech Website
+https://santosh-pal.netlify.app
+  `.trim();
+};
+
+export const sendContactEmail = async (data) => {
+  console.log("Sending contact email with data:", data, ACCESS_KEY);
+  const response = await fetch(
+    "https://api.web3forms.com/submit",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: JSON.stringify({
+        access_key: ACCESS_KEY,
+        subject: `New Project Enquiry - ${data.name}`,
+        from_name: "SP Tech Website",
+        name: data.name,
+        email: data.email,
+        phone: data.phone || "Not provided",
+        service: data.service || "Not specified",
+        message: data.message,
+        replyto: data.email,
+        botcheck: ""
+      })
+    }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || "Email sending failed");
+  }
+
+  return result;
+};
+
+
 export const whatsappMsg = (data) => {
   const { formattedDate, formattedTime } = formatDateTime(data.date);
   return `
@@ -33,7 +98,8 @@ export const whatsappMsg = (data) => {
     ${data.name}`;
 };
 
-export const whatsappMsgFreeLance = (data) => {
+
+export const whatsappMsgFreeLanceold = (data) => {
   return `
     Hi,
      I would like to discuss a project with you.

@@ -23,7 +23,7 @@ import {
   CGrid, CInfoCard, CIco, CText, FormCard, FormRow2, FGroup, FLabel, FInput, FTextarea, SendBtn, OkMsg, TipsBox,
   Foot, FootL, FootLinks,
 } from "./styles/all_styles";
-import { whatsappMsgFreeLance } from "../../services/master.service";
+import { sendContactEmail, whatsappMsgFreeLance } from "../../services/master.service";
 import WhatsAppWidget from "../WhatsAppWidget";
 import logoImage from "../../assests/images/logo.jpeg";
 import aboutImage from "../../assests/images/sp (1).jpeg";
@@ -77,9 +77,11 @@ export default function App() {
   const [sent, setSent] = useState(false);
   const typed = useTypewriter(roles);
 
-  const submit = () => {
+  const submit = async() => {
     if (!form.name || !form.email || !form.message) return;
     const msg = whatsappMsgFreeLance(form);
+    const emailResult = await sendContactEmail(form);
+    console.log("Email sent result:", emailResult);
     const phoneNumber = "918839102688";
     const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(msg)}`;
     window.open(whatsappURL, "_blank");
@@ -248,7 +250,7 @@ export default function App() {
                   { e: "💼", l: "Role", v: "Freelance AI Engineer" },
                   { e: "🏢", l: "Brand", v: "SP.Tech.Pvt.Ltd" },
                   { e: "📞", l: "Phone/WhatsApp", v: "+91 8839102688" },
-                  { e: "📧", l: "Email", v: "santoshpal9816@gmail.com" },
+                  { e: "📧", l: "Email", v: "sptech1698@gmail.com" },
                   { e: "🌐", l: "Portfolio", v: "Santosh Pal" },
                   { e: "🤖", l: "Speciality", v: "Full Stack · Python · AI" },
                   { e: "✅", l: "Availability", v: "Open for Projects" },
@@ -446,7 +448,7 @@ export default function App() {
               <STitle style={{ fontSize: "1.4rem", marginBottom: 20 }}>Get In <span>Touch</span></STitle>
               {[
                 { i: "📞", l: "Phone / WhatsApp", v: "+91 8839102688", h: "tel:+918839102688" },
-                { i: "📧", l: "Email", v: "santoshpal9816@gmail.com", h: "mailto:santoshpal9816@gmail.com" },
+                { i: "📧", l: "Email", v: "sptech1698@gmail.com", h: "mailto:sptech1698@gmail.com" },
                 { i: "🌐", l: "Portfolio", v: "Santosh Pal", h: "/user/santosh" },
                 { i: "🟢", l: "Fiverr", v: "Available for gigs", h: "https://www.fiverr.com/" },
                 { i: "🔵", l: "Upwork", v: "Top Rated • JSS 95%", h: "https://www.upwork.com/" },

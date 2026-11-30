@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo, createContext, useContext } from "react";
 import styled, { keyframes, createGlobalStyle } from "styled-components";
 import DriveGallery from "./driveGallery";
+import { sendContactEmail, whatsappMsgFreeLance } from "../../services/master.service";
 
 /* ============================================================
    BRAND CONFIG  (edit these values for your company)
@@ -157,6 +158,7 @@ const translations = {
       visitDesc: "Our office is open Monday to Saturday, 10:00 AM to 7:00 PM. Walk-ins are always welcome.",
       name: "Your Name",
       phone: "Phone Number",
+      email: "Email Address",
       lookingFlat: "I am looking for a Flat",
       lookingLand: "I am looking for Land / Plot",
       sell: "I want to sell my property",
@@ -233,6 +235,7 @@ const translations = {
       visitDesc: "हमारा ऑफिस सोमवार से शनिवार, सुबह 10:00 से शाम 7:00 बजे तक खुला है। वॉक-इन का हमेशा स्वागत है।",
       name: "आपका नाम",
       phone: "फ़ोन नंबर",
+      email: "ईमेल पता",
       lookingFlat: "मैं फ्लैट खोज रहा/रही हूं",
       lookingLand: "मैं ज़मीन / प्लॉट खोज रहा/रही हूं",
       sell: "मैं अपनी प्रॉपर्टी बेचना चाहता/चाहती हूं",
@@ -1372,17 +1375,31 @@ const FormCard = styled.div`
 
 function Contact() {
   const { t } = useLang();
-  const [form, setForm] = useState({ name: "", phone: "", type: "Flat", message: "" });
+  const [form, setForm] = useState({ name: "", phone: "", email: "", service: "Flat", message: "" });
   const [sent, setSent] = useState(false);
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleSubmit = (e) => {
+  const handleSubmitold = (e) => {
     e.preventDefault();
     // TODO: send `form` to your backend / API here
     setSent(true);
-    setForm({ name: "", phone: "", type: "Flat", message: "" });
+    setForm({ name: "", phone: "", email: "", service: "Flat", message: "" });
   };
+
+    const handleSubmit = async() => {
+      if (!form.name || !form.email || !form.message) return;
+      const msg = whatsappMsgFreeLance(form);
+      const emailResult = await sendContactEmail(form);
+      console.log("Email sent result:", emailResult);
+      const phoneNumber = "918839102688";
+      const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(msg)}`;
+      window.open(whatsappURL, "_blank");
+      // Reset form
+      setForm({ name: "", phone: "", email: "", service: "Flat", message: "" });
+      setSent(true);
+      setTimeout(() => setSent(false), 4000);
+    };
 
   return (
     <ContactSection id="contact">
@@ -1416,7 +1433,8 @@ function Contact() {
                     <input name="name" placeholder={t.contact.name} value={form.name} onChange={handleChange} required />
                     <input name="phone" placeholder={t.contact.phone} value={form.phone} onChange={handleChange} required />
                   </div>
-                  <select name="type" value={form.type} onChange={handleChange}>
+                    <input name="email" type="email" placeholder={t.contact.email} value={form.email} onChange={handleChange} required />
+                  <select name="service" value={form.service} onChange={handleChange}>
                     <option value="Flat">{t.contact.lookingFlat}</option>
                     <option value="Land">{t.contact.lookingLand}</option>
                     <option value="Sell">{t.contact.sell}</option>
