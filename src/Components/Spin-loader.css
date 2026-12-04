@@ -20,6 +20,16 @@
   background: transparent;
 }
 
+.sp-loader--realty .sp-loader__mark {
+  background: radial-gradient(circle, rgba(232, 184, 79, 0.2), transparent 70%);
+}
+
+.sp-loader--realty .sp-loader__orbit {
+  border-color: rgba(232, 184, 79, 0.24);
+  border-top-color: #e8b84f;
+  border-right-color: #fff;
+}
+
 .sp-loader__content {
   display: flex;
   flex-direction: column;
@@ -49,12 +59,19 @@
 }
 
 .sp-loader__logo {
-  width: 68px;
-  height: 68px;
+  width: 85px;
+  height: 85px;
   border: 1px solid rgba(103, 232, 249, 0.48);
   border-radius: 50%;
   /* object-fit: cover; */
   box-shadow: 0 0 28px rgba(34, 211, 238, 0.22);
+}
+
+.sp-loader__logo--realty {
+  border-color: rgba(232, 184, 79, 0.6);
+  border-radius: 16px;
+  object-fit: contain;
+  box-shadow: 0 0 28px rgba(232, 184, 79, 0.2);
 }
 
 .sp-loader__brand {
@@ -63,6 +80,12 @@
   font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.2em;
+}
+
+.sp-loader--realty .sp-loader__brand {
+  color: #ffe2a0;
+  font-family: "Poppins", sans-serif;
+  letter-spacing: 0.14em;
 }
 
 .sp-loader__caption {
@@ -86,6 +109,10 @@
   color: #67e8f9;
   vertical-align: bottom;
   animation: sp-loader-dots 1.2s steps(4, end) infinite;
+}
+
+.sp-loader--realty .sp-loader__dots {
+  color: #e8b84f;
 }
 
 @keyframes sp-loader-spin {

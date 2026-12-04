@@ -22,7 +22,7 @@ const ACCESS_KEY = "acd9f1b7-42ae-44f3-9236-6866f3b33549"; // Replace with your 
 
 export const whatsappMsgFreeLance = (data) => {
   return `
-NEW PROJECT ENQUIRY
+NEW ENQUIRY
 ━━━━━━━━━━━━━━━━━━
 
 CLIENT DETAILS
